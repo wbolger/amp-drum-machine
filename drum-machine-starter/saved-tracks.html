@@ -1,0 +1,23 @@
+  <!-- Asks for a name when a track is saved or renamed -->
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <form id="save-form">
+      <h2 id="save-title">Name your track</h2>
+      <input id="track-name" aria-label="Track name" maxlength="30" autocomplete="off" autofocus>
+      <div class="dialog-buttons">
+        <button type="submit">Save</button>
+        <button type="button" id="cancel-save">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Pick a saved track. saved.js fills in the drop-down. -->
+  <dialog id="tracks" aria-labelledby="tracks-title">
+    <h2 id="tracks-title">Saved tracks</h2>
+    <select id="track-select" aria-label="Choose a track"></select>
+    <div class="dialog-buttons">
+      <button id="play-selected">Play</button>
+      <button id="rename-selected">Rename</button>
+      <button id="delete-selected">Delete</button>
+      <button id="close-tracks" autofocus>Close</button>
+    </div>
+  </dialog>

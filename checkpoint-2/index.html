@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AMP Drum Machine</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+
+  <header>
+    <h1>AMP Drum Machine</h1>
+    <p id="status" role="status">Sound is off</p>
+  </header>
+
+  <!-- 16 pads: 4 rows of 4.
+       data-sound is the name of the file in the sounds folder. -->
+  <main class="grid">
+    <button class="pad" data-sound="crash">Crash</button>
+    <button class="pad" data-sound="ride">Ride</button>
+    <button class="pad" data-sound="cowbell">Cowbell</button>
+    <button class="pad" data-sound="tambourine">Tambourine</button>
+
+    <button class="pad" data-sound="high-tom">High Tom</button>
+    <button class="pad" data-sound="mid-tom">Mid Tom</button>
+    <button class="pad" data-sound="low-tom">Low Tom</button>
+    <button class="pad" data-sound="shaker">Shaker</button>
+
+    <button class="pad" data-sound="clap">Clap</button>
+    <button class="pad" data-sound="rimshot">Rimshot</button>
+    <button class="pad" data-sound="high-conga">High Conga</button>
+    <button class="pad" data-sound="low-conga">Low Conga</button>
+
+    <button class="pad" data-sound="kick">Kick</button>
+    <button class="pad" data-sound="snare">Snare</button>
+    <button class="pad" data-sound="closed-hat">Closed Hat</button>
+    <button class="pad" data-sound="open-hat">Open Hat</button>
+  </main>
+
+  <!-- Phones only allow sound after a real tap, so the app opens with this button -->
+  <button id="start">Tap to start</button>
+
+  <!-- One second of silence on repeat: helps iPhones play drums in silent mode -->
+  <audio id="silence" src="sounds/silence.wav" loop></audio>
+
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
