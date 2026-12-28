@@ -123,6 +123,13 @@ dialog select {
   font-size: 16px;   /* smaller text makes iPhones zoom in */
 }
 
+/* Shown when a track name is already taken */
+#name-error {
+  margin: 8px 0 0;
+  color: #ff9aa5;
+  font-size: 15px;
+}
+
 .dialog-buttons {
   display: flex;
   flex-wrap: wrap;

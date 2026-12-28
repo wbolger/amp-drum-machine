@@ -9,6 +9,7 @@ const saveDialog = document.querySelector("#save-dialog");
 const saveForm = document.querySelector("#save-form");
 const cancelSaveButton = document.querySelector("#cancel-save");
 const nameField = document.querySelector("#track-name");
+const nameError = document.querySelector("#name-error");
 const tracksDialog = document.querySelector("#tracks");
 const trackSelect = document.querySelector("#track-select");
 const playSelectedButton = document.querySelector("#play-selected");
@@ -33,7 +34,7 @@ function updateSaveButtons() {
 // Suggest the first free name: Track 1, Track 2, Track 3...
 function suggestName() {
   let number = 1;
-  while (savedTracks.some((track) => track.name === "Track " + number)) {
+  while (savedTracks.some((track) => track.name.toLowerCase() === "track " + number)) {
     number = number + 1;
   }
   return "Track " + number;
@@ -45,15 +46,28 @@ let trackToName;
 function askForName(track, name) {
   trackToName = track;
   nameField.value = name;
+  nameError.textContent = "";
   saveDialog.showModal();
   nameField.select(); // so typing replaces the name
+}
+
+// The name in the box. If it was left blank, use the old or suggested name.
+function chosenName() {
+  return nameField.value.trim() || trackToName.name || suggestName();
+}
+
+// Is another track already using this name? "My Beat" and "my beat" count as the same.
+function isNameTaken(name) {
+  return savedTracks.some((track) =>
+    track !== trackToName && track.name.toLowerCase() === name.toLowerCase()
+  );
 }
 
 function saveNamedTrack() {
   const isNew = !savedTracks.includes(trackToName);
   const oldName = trackToName.name;
 
-  trackToName.name = nameField.value.trim() || oldName || suggestName();
+  trackToName.name = chosenName();
   if (isNew) savedTracks.push(trackToName);
 
   if (storeTracks(savedTracks)) {
@@ -124,9 +138,22 @@ saveButton.addEventListener("click", () => {
 // "submit" fires for the Save button and for the Enter key.
 saveForm.addEventListener("submit", (event) => {
   event.preventDefault(); // stay on this page
+
+  // Do not save two tracks with the same name. Keep the box open to try again.
+  if (isNameTaken(chosenName())) {
+    nameError.textContent = `"${chosenName()}" is already used. Choose a different name.`;
+    nameField.select();
+    return;
+  }
+
   saveDialog.close();
   saveNamedTrack();
   fillTrackSelect();
+});
+
+// Typing a new name clears the message.
+nameField.addEventListener("input", () => {
+  nameError.textContent = "";
 });
 
 cancelSaveButton.addEventListener("click", () => saveDialog.close());
